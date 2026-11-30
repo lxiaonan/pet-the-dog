@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>摸摸小狗 · A little softer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐾%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header><a class="brand" href="./" aria-label="摸摸小狗首页"><span class="brand-mark">ꕤ</span> 摸摸小狗 <small>PET THE DOG</small></a><div class="header-actions"><span class="available"><i></i> 一直在这里等你</span><button id="sound" class="icon-button" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"/><path id="sound-wave" d="m16 9 5 6m0-6-5 6"/></svg></button><button id="theme" class="icon-button" aria-label="切换夜晚" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button></div></header>
+  <main>
+    <section class="intro"><div class="eyebrow"><span></span> A LITTLE PAUSE, A LITTLE PAW.</div><h1>今天，也要<span>松软一点。</span><svg viewBox="0 0 190 14" aria-hidden="true"><path d="M3 9Q87 1 184 7M22 13Q104 5 168 11"/></svg></h1><p>把烦恼放一边，来摸摸小狗。<br class="mobile-break">它的世界很小，刚好装得下你。</p></section>
+    <section class="playground" aria-label="小狗互动区">
+      <div class="dog-label"><span class="label-line"></span><strong id="dog-name">松饼</strong><span id="dog-desc">一只很会陪伴的金毛</span></div>
+      <div class="bubble" id="bubble" aria-live="polite">你来啦，等你好久了。</div>
+      <canvas id="dog" tabindex="0" role="img" aria-label="写实小狗。移动鼠标顺毛，按住轻揉；也可以按空格键摸摸它。"></canvas>
+      <div id="touch-cursor" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M16 25V12q0-5 4-5t4 5v10-15q0-5 4-5t4 5v15-12q0-4 4-4t4 4v16-7q0-4 3-4t3 4v14q0 13-14 13h-3q-7 0-11-6L7 27q-3-4 0-6t6 1l3 3Z" transform="translate(-3 0) scale(.92)"/></svg></div>
+      <div class="interaction-hint"><svg viewBox="0 0 24 24"><path d="M8 13V6a2 2 0 0 1 4 0v6-9a2 2 0 0 1 4 0v10-5a2 2 0 0 1 4 0v8c0 5-3 7-7 7-2 0-4-1-5-3l-5-6a2 2 0 0 1 3-3l2 2Z"/></svg><span id="hint">滑动顺顺毛 · 按住轻轻揉</span><span class="hint-divider">/</span><span class="hint-secondary">慢一点，它更喜欢</span></div>
+    </section>
+    <section class="bottom-panel" aria-label="选择小狗和互动设置">
+      <div class="companions"><div class="collection-heading"><span class="section-label">今天谁陪你</span><span class="collection-count">8 个毛茸茸的朋友</span></div><div class="choices" role="group" aria-label="选择小狗品种"></div></div>
+      <div class="affection"><div><span class="section-label">小狗的幸福感</span><span id="mood">安心陪着你</span></div><div class="meter" role="meter" aria-label="小狗的幸福感" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><div id="meter-fill"></div></div><span class="heart">♡</span></div>
+      <button class="treat" id="treat"><svg viewBox="0 0 24 24"><path d="M7 5c-4-4-8 1-4 4-4 4 1 8 4 4l10 6c4 4 8-1 4-4 4-4-1-8-4-4Z" transform="translate(1 -1) scale(.9)"/></svg>给一块小饼干 <span>↗</span></button>
+    </section>
+  </main>
+  <footer><span>不必做什么，陪着就很好。</span><button id="about">为什么摸起来这么舒服？ <span>↗</span></button><span class="footer-note">MADE FOR SLOW MOMENTS</span></footer>
+  <dialog id="about-dialog"><button class="close-dialog" aria-label="关闭说明">×</button><div class="eyebrow">THE FEELING OF TOUCH</div><h2>柔软，是会回应的。</h2><p>你移动的时候，毛发会跟着倒伏；轻轻按住，接触的位置会凹下去。松开之后，弹簧般的阻尼让它慢慢回到原样。</p><p>8 位小伙伴都有自己的模样和毛发质感。顺顺毛，揉揉头，看它轻轻呼吸、摇动尾巴。慢一点，让今天也柔软一点。</p><p class="dialog-note">电脑：移动顺毛，按住揉揉，空格键摸摸。<br>手机：用手指在小狗身上轻轻滑动。<br>声音默认关闭，可点击右上角开启。<br>狗狗形象为 AI 生成的写实图片。</p></dialog>
+  <script src="assets/dogs.js?v=2"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
