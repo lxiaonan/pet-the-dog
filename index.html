@@ -1,32 +1,502 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2e9">
-  <title>摸摸小狗 · A little softer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="摸摸小狗 · A little softer — 慢一点的写实触感疗愈客厅。8 位毛茸茸的伙伴，实时柔性毛发模拟、治愈声景、深度档案与静心呼吸陪伴。">
+  <title>摸摸小狗 · A little softer — 写实触感陪伴客厅</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐾%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
-<body>
-  <header><a class="brand" href="./" aria-label="摸摸小狗首页"><span class="brand-mark">ꕤ</span> 摸摸小狗 <small>PET THE DOG</small></a><div class="header-actions"><span class="available"><i></i> 一直在这里等你</span><button id="sound" class="icon-button" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"/><path id="sound-wave" d="m16 9 5 6m0-6-5 6"/></svg></button><button id="theme" class="icon-button" aria-label="切换夜晚" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button></div></header>
+<body data-scene="sunlit">
+  <div class="ambient-wash" aria-hidden="true"></div>
+
+  <!-- Editorial Navigation Header -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="摸摸小狗首页">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="16.2" stroke-dasharray="1.5 3.5" opacity=".45"/>
+          <ellipse cx="18" cy="21.5" rx="5.2" ry="4.1" fill="currentColor" stroke="none"/>
+          <circle cx="11.5" cy="15.4" r="2.2" fill="currentColor" stroke="none"/>
+          <circle cx="15.8" cy="12.2" r="2.3" fill="currentColor" stroke="none"/>
+          <circle cx="20.6" cy="12.2" r="2.3" fill="currentColor" stroke="none"/>
+          <circle cx="24.8" cy="15.4" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark">
+        <strong>摸摸小狗</strong>
+        <small>PET THE DOG · VOL. I</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#sanctuary">互动客厅</a>
+      <a href="#dossier">伙伴档案</a>
+      <a href="#lookbook">八位住客</a>
+      <a href="#craft">触感与呼吸</a>
+      <a href="#journal">陪伴手账</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="available" id="time-status"><i aria-hidden="true"></i><span id="time-status-text">一直在这里等你</span></span>
+
+      <div class="sound-control" id="sound-control">
+        <button id="sound" class="icon-button" aria-label="开启声音" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 5 6 9H3v6h3l5 4Z"/>
+            <path id="sound-wave" d="m16 9 5 6m0-6-5 6"/>
+          </svg>
+        </button>
+        <div class="sound-menu" id="sound-menu" role="group" aria-label="选择背景声景">
+          <button type="button" class="sound-mode active" data-soundscape="breath">静谧呼吸</button>
+          <button type="button" class="sound-mode" data-soundscape="rain">窗外细雨</button>
+          <button type="button" class="sound-mode" data-soundscape="hearth">壁炉微火</button>
+          <button type="button" class="sound-mode" data-soundscape="meadow">林间微风</button>
+        </div>
+      </div>
+
+      <button id="theme" class="icon-button" aria-label="切换夜晚" aria-pressed="false" title="切换日夜光影 (N)">
+        <svg viewBox="0 0 24 24">
+          <path id="theme-icon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
   <main>
-    <section class="intro"><div class="eyebrow"><span></span> A LITTLE PAUSE, A LITTLE PAW.</div><h1>今天，也要<span>松软一点。</span><svg viewBox="0 0 190 14" aria-hidden="true"><path d="M3 9Q87 1 184 7M22 13Q104 5 168 11"/></svg></h1><p>把烦恼放一边，来摸摸小狗。<br class="mobile-break">它的世界很小，刚好装得下你。</p></section>
-    <section class="playground" aria-label="小狗互动区">
-      <div class="dog-label"><span class="label-line"></span><strong id="dog-name">松饼</strong><span id="dog-desc">一只很会陪伴的金毛</span></div>
-      <div class="bubble" id="bubble" aria-live="polite">你来啦，等你好久了。</div>
-      <canvas id="dog" tabindex="0" role="img" aria-label="写实小狗。移动鼠标顺毛，按住轻揉；也可以按空格键摸摸它。"></canvas>
-      <div id="touch-cursor" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M16 25V12q0-5 4-5t4 5v10-15q0-5 4-5t4 5v15-12q0-4 4-4t4 4v16-7q0-4 3-4t3 4v14q0 13-14 13h-3q-7 0-11-6L7 27q-3-4 0-6t6 1l3 3Z" transform="translate(-3 0) scale(.92)"/></svg></div>
-      <div class="interaction-hint"><svg viewBox="0 0 24 24"><path d="M8 13V6a2 2 0 0 1 4 0v6-9a2 2 0 0 1 4 0v10-5a2 2 0 0 1 4 0v8c0 5-3 7-7 7-2 0-4-1-5-3l-5-6a2 2 0 0 1 3-3l2 2Z"/></svg><span id="hint">滑动顺顺毛 · 按住轻轻揉</span><span class="hint-divider">/</span><span class="hint-secondary">慢一点，它更喜欢</span></div>
+    <!-- SECTION 1: INTERACTIVE SANCTUARY -->
+    <section class="sanctuary-wrap" id="sanctuary" aria-label="小狗互动客厅">
+      <div class="intro">
+        <div class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span>A LITTLE PAUSE, A LITTLE PAW</span>
+          <span class="eyebrow-dot" aria-hidden="true">·</span>
+          <span id="edition-date">SLOW SANCTUARY</span>
+        </div>
+        <h1>
+          今天，也要<span class="accent-phrase">松软一点。</span>
+          <svg class="title-flourish" viewBox="0 0 220 18" aria-hidden="true">
+            <path d="M4 11Q98 1 214 8M28 16Q120 6 196 13"/>
+          </svg>
+        </h1>
+        <p id="intro-subtitle">把烦恼放一边，来摸摸小狗。<br class="mobile-break">它的世界很小，刚好装得下你。</p>
+      </div>
+
+      <!-- Interactive Stage Frame -->
+      <div class="stage-shell">
+        <!-- Top Stage Meta Bar -->
+        <div class="stage-topbar">
+          <div class="scene-switcher" role="group" aria-label="切换客厅光影">
+            <span class="micro-label">光影氛围</span>
+            <button type="button" class="pill-btn active" data-scene="sunlit">日光窗边</button>
+            <button type="button" class="pill-btn" data-scene="garden">苔藓庭院</button>
+            <button type="button" class="pill-btn" data-scene="hearth">壁炉暮色</button>
+          </div>
+
+          <div class="zone-readout" id="zone-readout" aria-live="polite">
+            <span class="zone-dot" aria-hidden="true"></span>
+            <span id="zone-text">等待你的掌心靠近</span>
+          </div>
+
+          <div class="tool-switcher" role="group" aria-label="选择抚摸方式">
+            <span class="micro-label">抚摸方式</span>
+            <button type="button" class="pill-btn active" data-tool="hand" title="温柔掌心 (H)">掌心轻揉</button>
+            <button type="button" class="pill-btn" data-tool="brush" title="木柄顺毛梳 (B)">顺毛木梳</button>
+          </div>
+        </div>
+
+        <div class="playground" aria-label="小狗互动区">
+          <div class="dog-label">
+            <span class="dog-issue" id="dog-issue">NO. 01</span>
+            <span class="label-line"></span>
+            <strong id="dog-name">松饼</strong>
+            <span id="dog-desc">金毛 · 细软长毛</span>
+            <a class="label-link" href="#dossier">查看档案 ↓</a>
+          </div>
+
+          <div class="bubble" id="bubble" aria-live="polite">你来啦，等你好久了。</div>
+
+          <canvas id="dog" tabindex="0" role="img" aria-label="写实小狗。移动鼠标顺毛，按住轻揉，轻点鼻头互动；也可以按空格键摸摸它。"></canvas>
+
+          <!-- Custom Touch Cursors -->
+          <div id="touch-cursor" class="cursor-hand" aria-hidden="true">
+            <svg class="svg-hand" viewBox="0 0 48 48">
+              <path d="M16 25V12q0-5 4-5t4 5v10-15q0-5 4-5t4 5v15-12q0-4 4-4t4 4v16-7q0-4 3-4t3 4v14q0 13-14 13h-3q-7 0-11-6L7 27q-3-4 0-6t6 1l3 3Z" transform="translate(-3 0) scale(.92)"/>
+            </svg>
+            <svg class="svg-brush" viewBox="0 0 48 48">
+              <rect x="11" y="6" width="22" height="16" rx="7" fill="#d9c3a3" stroke="#7d6447"/>
+              <path d="M15 22v5M19 22v6M23 22v6M27 22v5" stroke="#8a7456" stroke-width="1.6"/>
+              <path d="M22 22v19a2.5 2.5 0 0 1-5 0V22" fill="#b89365" stroke="#7d6447"/>
+            </svg>
+          </div>
+
+          <div class="interaction-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a2 2 0 0 1 4 0v6-9a2 2 0 0 1 4 0v10-5a2 2 0 0 1 4 0v8c0 5-3 7-7 7-2 0-4-1-5-3l-5-6a2 2 0 0 1 3-3l2 2Z"/></svg>
+            <span id="hint">滑动顺顺毛 · 按住轻轻揉 · 轻点鼻头 Boop</span>
+            <span class="hint-divider">/</span>
+            <span class="hint-secondary">慢一点，它更喜欢</span>
+          </div>
+        </div>
+
+        <!-- Bottom Console Panel -->
+        <div class="bottom-panel" aria-label="选择小狗和互动设置">
+          <div class="companions">
+            <div class="collection-heading">
+              <div class="heading-left">
+                <span class="section-label">今天谁陪你</span>
+                <span class="heading-sep" aria-hidden="true">·</span>
+                <span class="collection-sub">点击卡片邀请小伙伴来到阳光垫上</span>
+              </div>
+              <span class="collection-count" id="collection-count">8 个毛茸茸的朋友</span>
+            </div>
+            <div class="choices" role="group" aria-label="选择小狗品种"></div>
+          </div>
+
+          <div class="console-controls">
+            <div class="affection">
+              <div class="affection-head">
+                <span class="section-label">此刻幸福感</span>
+                <span id="mood">安心陪着你</span>
+              </div>
+              <div class="meter" role="meter" aria-label="小狗的幸福感" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+                <div id="meter-fill"></div>
+              </div>
+              <div class="affection-foot">
+                <span id="bond-level">亲密度 Lv.1 · 初见</span>
+                <span class="heart" id="meter-heart" aria-hidden="true">♡</span>
+              </div>
+            </div>
+
+            <div class="treat-bar" role="group" aria-label="零食盒">
+              <button type="button" class="treat treat-main" id="treat" data-treat="biscuit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5c-4-4-8 1-4 4-4 4 1 8 4 4l10 6c4 4 8-1 4-4 4-4-1-8-4-4Z" transform="translate(1 -1) scale(.9)"/></svg>
+                <span>给一块黄油曲奇</span>
+                <span class="treat-arrow">↗</span>
+              </button>
+              <button type="button" class="treat treat-alt" data-treat="jerky" title="冻干鸡肉粒 · 超高幸福感">
+                <span>冻干鸡肉</span>
+              </button>
+              <button type="button" class="treat treat-alt" data-treat="apple" title="清甜苹果脆 · 咔嚓脆响">
+                <span>苹果脆片</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="bottom-panel" aria-label="选择小狗和互动设置">
-      <div class="companions"><div class="collection-heading"><span class="section-label">今天谁陪你</span><span class="collection-count">8 个毛茸茸的朋友</span></div><div class="choices" role="group" aria-label="选择小狗品种"></div></div>
-      <div class="affection"><div><span class="section-label">小狗的幸福感</span><span id="mood">安心陪着你</span></div><div class="meter" role="meter" aria-label="小狗的幸福感" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><div id="meter-fill"></div></div><span class="heart">♡</span></div>
-      <button class="treat" id="treat"><svg viewBox="0 0 24 24"><path d="M7 5c-4-4-8 1-4 4-4 4 1 8 4 4l10 6c4 4 8-1 4-4 4-4-1-8-4-4Z" transform="translate(1 -1) scale(.9)"/></svg>给一块小饼干 <span>↗</span></button>
+
+    <!-- SECTION 2: COMPANION DOSSIER (Dynamic Editorial Spread for Selected Dog) -->
+    <section class="editorial-section dossier-section reveal" id="dossier" aria-label="当前伙伴档案">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span class="kicker-num">01</span>
+          <span class="kicker-line" aria-hidden="true"></span>
+          <span>COMPANION DOSSIER · 伙伴深度档案</span>
+        </div>
+        <h2>每一团毛茸茸，都有自己的脾气与温度。</h2>
+      </div>
+
+      <div class="dossier-grid">
+        <!-- Left Specimen Plate -->
+        <article class="dossier-plate">
+          <div class="plate-meta">
+            <span id="dossier-issue">ARCHIVE NO. 01</span>
+            <span id="dossier-latin">CANIS · GOLDEN RETRIEVER</span>
+          </div>
+          <div class="plate-visual">
+            <div class="plate-halo" aria-hidden="true"></div>
+            <img id="dossier-photo" src="" alt="当前小狗写真">
+          </div>
+          <div class="plate-footer">
+            <div class="plate-title">
+              <h3 id="dossier-name">松饼</h3>
+              <p id="dossier-breed-line">金毛寻回犬 · 细软长毛</p>
+            </div>
+            <div class="plate-coat-badge">
+              <span class="coat-swatch" id="dossier-swatch"></span>
+              <span id="dossier-coat-tag">蜂蜜焦糖色</span>
+            </div>
+          </div>
+
+          <!-- Editorial Trait Bars -->
+          <div class="trait-list" id="dossier-traits" aria-label="性格与触感指数"></div>
+        </article>
+
+        <!-- Right Editorial Bio & Interactive Comfort Card -->
+        <div class="dossier-content">
+          <div class="dossier-lead">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote id="dossier-motto">只要你坐在地板上，我的下巴就有了最安心的落脚处。</blockquote>
+          </div>
+
+          <p class="dossier-story" id="dossier-story"></p>
+
+          <div class="dossier-facts">
+            <div class="fact-item">
+              <span class="fact-label">最爱被摸的部位</span>
+              <strong id="dossier-sweetspot">垂耳后侧与头顶</strong>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">日常小习惯</span>
+              <strong id="dossier-habit">把下巴轻轻搭在你膝盖上</strong>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">毛发触感系数</span>
+              <strong id="dossier-softness-val">1.00 · 丝绸波浪</strong>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">最偏爱的零食</span>
+              <strong id="dossier-fav-treat">手工黄油小曲奇</strong>
+            </div>
+          </div>
+
+          <div class="quirks-block">
+            <span class="micro-label">关于它的三个小秘密</span>
+            <ul class="quirks-list" id="dossier-quirks"></ul>
+          </div>
+
+          <!-- Letterpress Comfort Note Drawer -->
+          <div class="comfort-card">
+            <div class="comfort-head">
+              <span class="comfort-eyebrow">LETTERPRESS NOTE · 小狗的安慰签</span>
+              <span class="comfort-from" id="comfort-from">来自 松饼</span>
+            </div>
+            <p class="comfort-body" id="comfort-body">今天不用急着变厉害，先在暖和的地方待一会儿吧。</p>
+            <div class="comfort-actions">
+              <button type="button" class="editorial-btn" id="draw-note">再抽一张安慰签 <span>↻</span></button>
+              <button type="button" class="ghost-btn" id="copy-note">抄录这句话</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ALL 8 COMPANIONS LOOKBOOK -->
+    <section class="editorial-section lookbook-section reveal" id="lookbook" aria-label="八位毛茸茸住客图鉴">
+      <div class="section-header section-header-row">
+        <div>
+          <div class="section-kicker">
+            <span class="kicker-num">02</span>
+            <span class="kicker-line" aria-hidden="true"></span>
+            <span>THE COLLECTION · 八位毛茸茸的住客</span>
+          </div>
+          <h2>按毛发质地与性格，挑一位陪你虚度此刻。</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="按毛发类型筛选">
+          <button type="button" class="filter-btn active" data-filter="all">全部 8 位</button>
+          <button type="button" class="filter-btn" data-filter="long">蓬松长毛</button>
+          <button type="button" class="filter-btn" data-filter="plush">绵密短绒</button>
+          <button type="button" class="filter-btn" data-filter="curly">弹软卷毛</button>
+        </div>
+      </div>
+
+      <div class="lookbook-grid" id="lookbook-grid"></div>
+    </section>
+
+    <!-- SECTION 4: THE ART OF TOUCH & CO-BREATHING -->
+    <section class="editorial-section craft-section reveal" id="craft" aria-label="触感工艺与同频呼吸">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span class="kicker-num">03</span>
+          <span class="kicker-line" aria-hidden="true"></span>
+          <span>TACTILE CRAFT &amp; BREATH · 柔软背后的工艺与同频呼吸</span>
+        </div>
+        <h2>缓慢的触碰，让时间也跟着降速。</h2>
+      </div>
+
+      <div class="craft-layout">
+        <!-- Interactive Co-Breathing Ritual Card -->
+        <div class="breathe-card">
+          <div class="breathe-top">
+            <span class="micro-label">CO-BREATHING RITUAL</span>
+            <span class="breathe-badge">4 · 2 · 6 慢呼吸节律</span>
+          </div>
+          <h3>和<span id="breathe-dog-name">松饼</span>一起，安静深呼吸一分钟</h3>
+          <p class="breathe-desc">看着光环舒展与收拢，跟随小狗胸口起伏的节奏，让紧绷的肩膀慢慢沉下来。</p>
+
+          <div class="breathe-stage" id="breathe-stage">
+            <div class="breathe-ring outer" aria-hidden="true"></div>
+            <div class="breathe-ring middle" aria-hidden="true"></div>
+            <div class="breathe-core">
+              <strong id="breathe-phase">准备好了吗</strong>
+              <span id="breathe-timer">点击下方开始</span>
+            </div>
+          </div>
+
+          <div class="breathe-controls">
+            <button type="button" class="editorial-btn" id="breathe-toggle">开始 60 秒同频呼吸 <span>→</span></button>
+            <span class="breathe-count" id="breathe-cycles">已完成 0 次呼吸引导</span>
+          </div>
+        </div>
+
+        <!-- Editorial Craft Cards -->
+        <div class="craft-articles">
+          <article class="craft-card">
+            <div class="craft-index">I</div>
+            <div class="craft-body">
+              <h3>80 × 52 柔性网格与弹簧阻尼</h3>
+              <p>每一帧都在 WebGL 中将写实照片映射至 4,160 个柔性顶点。你的指尖划过时，高斯权重让局部毛发顺势倒伏并产生微压光影；松手后，欠阻尼弹簧让绒毛自然回弹。</p>
+              <div class="mesh-diagram" aria-hidden="true">
+                <svg viewBox="0 0 320 74">
+                  <path d="M12 18Q105 18 160 32T308 18" opacity=".45"/>
+                  <path d="M12 36Q105 36 160 56T308 36" stroke-width="1.4"/>
+                  <path d="M12 54Q105 54 160 66T308 54" opacity=".45"/>
+                  <path d="M60 10V66M110 10V66M160 10V66M210 10V66M260 10V66" opacity=".25"/>
+                  <circle cx="160" cy="48" r="16" stroke-dasharray="2 3"/>
+                  <circle cx="160" cy="48" r="3.5" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-index">II</div>
+            <div class="craft-body">
+              <h3>分品种尾骨与连续相位摆动</h3>
+              <p>金毛与边牧的羽状长尾自带末梢延迟弯曲，柯基的小圆尾轻快俏皮，柴犬的卷尾则克制微颤。连续相位积分让尾巴从静止、轻摆到平复都自然柔和。</p>
+            </div>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-index">III</div>
+            <div class="craft-body">
+              <h3>四种毛发触感图谱</h3>
+              <div class="coat-spectrum">
+                <div><span>顺滑短绒</span><b>0.60</b><i style="width:52%"></i></div>
+                <div><span>厚实双绒</span><b>0.80</b><i style="width:68%"></i></div>
+                <div><span>细软长毛</span><b>1.00</b><i style="width:84%"></i></div>
+                <div><span>弹软卷毛</span><b>1.20</b><i style="width:100%"></i></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COMPANIONSHIP JOURNAL & STAMPBOOK -->
+    <section class="editorial-section journal-section reveal" id="journal" aria-label="陪伴手账与纪念印章">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span class="kicker-num">04</span>
+          <span class="kicker-line" aria-hidden="true"></span>
+          <span>COMPANION JOURNAL · 今日心情与陪伴手账</span>
+        </div>
+        <h2>每一次轻抚，都会留在安静的时光印记里。</h2>
+      </div>
+
+      <div class="journal-grid">
+        <!-- Mood Check-in Desk -->
+        <div class="mood-desk">
+          <span class="micro-label">TODAY'S CHECK-IN · 告诉小狗你此刻的心情</span>
+          <h3>现在心里是什么天气？</h3>
+          <div class="mood-choices" role="group" aria-label="选择今日心情">
+            <button type="button" class="mood-chip" data-mood="tired">
+              <span class="mood-icon">☁</span>
+              <strong>有点累了</strong>
+              <small>想靠着歇一会儿</small>
+            </button>
+            <button type="button" class="mood-chip" data-mood="anxious">
+              <span class="mood-icon">〰</span>
+              <strong>思绪很乱</strong>
+              <small>需要慢下来</small>
+            </button>
+            <button type="button" class="mood-chip" data-mood="calm">
+              <span class="mood-icon">☀</span>
+              <strong>还算平静</strong>
+              <small>来和它晒晒太阳</small>
+            </button>
+            <button type="button" class="mood-chip" data-mood="blank">
+              <span class="mood-icon">◌</span>
+              <strong>只是想发呆</strong>
+              <small>什么都不做</small>
+            </button>
+          </div>
+
+          <div class="mood-reply" id="mood-reply">
+            <span class="reply-tag">小狗的回应</span>
+            <p id="mood-reply-text">选一个最贴近此刻的状态，你的小伙伴会把最合适的一句话带给你。</p>
+          </div>
+
+          <!-- Session & Persistent Counters -->
+          <div class="stats-strip" aria-label="陪伴统计">
+            <div class="stat-box">
+              <strong id="stat-pets">0</strong>
+              <span>温柔抚摸次数</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-treats">0</strong>
+              <span>分享零食数</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-boops">0</strong>
+              <span>偷点鼻头数</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-minutes">0m</strong>
+              <span>安静陪伴时长</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botanical Ink Stampbook -->
+        <div class="stampbook">
+          <div class="stampbook-head">
+            <div>
+              <span class="micro-label">KEEPSAKE STAMPS · 陪伴印章册</span>
+              <h3>温柔时刻收藏</h3>
+            </div>
+            <span class="stamp-progress" id="stamp-progress">0 / 8 已盖章</span>
+          </div>
+          <div class="stamps-grid" id="stamps-grid"></div>
+        </div>
+      </div>
     </section>
   </main>
-  <footer><span>不必做什么，陪着就很好。</span><button id="about">为什么摸起来这么舒服？ <span>↗</span></button><span class="footer-note">MADE FOR SLOW MOMENTS</span></footer>
-  <dialog id="about-dialog"><button class="close-dialog" aria-label="关闭说明">×</button><div class="eyebrow">THE FEELING OF TOUCH</div><h2>柔软，是会回应的。</h2><p>你移动的时候，毛发会跟着倒伏；轻轻按住，接触的位置会凹下去。松开之后，弹簧般的阻尼让它慢慢回到原样。</p><p>8 位小伙伴都有自己的模样和毛发质感。顺顺毛，揉揉头，看它轻轻呼吸、摇动尾巴。慢一点，让今天也柔软一点。</p><p class="dialog-note">电脑：移动顺毛，按住揉揉，空格键摸摸。<br>手机：用手指在小狗身上轻轻滑动。<br>声音默认关闭，可点击右上角开启。<br>狗狗形象为 AI 生成的写实图片。</p></dialog>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-colophon">
+        <strong>摸摸小狗 · PET THE DOG</strong>
+        <p>不必做什么，陪着就很好。一个随时可以停靠的写实触感小客厅。</p>
+      </div>
+      <div class="footer-shortcuts" aria-label="键盘快捷键">
+        <span><kbd>Space</kbd> 轻轻摸摸</span>
+        <span><kbd>B</kbd> 顺毛木梳</span>
+        <span><kbd>T</kbd> 喂小饼干</span>
+        <span><kbd>1</kbd>–<kbd>8</kbd> 切换伙伴</span>
+        <span><kbd>N</kbd> 日夜光影</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>所有陪伴记录仅保存在你的本地浏览器中，安静而私密。</span>
+      <button id="about">为什么摸起来这么舒服？ <span>↗</span></button>
+      <span class="footer-note">MADE FOR SLOW MOMENTS · VOL. I</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Upgraded About Dialog -->
+  <dialog id="about-dialog">
+    <button class="close-dialog" aria-label="关闭说明">×</button>
+    <div class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>THE FEELING OF TOUCH</div>
+    <h2>柔软，是会回应的。</h2>
+    <p>你移动的时候，毛发会跟着倒伏；轻轻按住，接触的位置会柔和地凹下去。松开之后，弹簧般的阻尼让它慢慢回到原样。</p>
+    <p>8 位小伙伴都有自己的模样、毛发弹性与脾气。顺顺脊背、揉揉耳根、轻点一下湿润的鼻头，或换上木梳慢慢梳理，听着可选的细雨与呼吸声，让今天也柔软一点。</p>
+    <p class="dialog-note">
+      电脑：移动顺毛，按住轻揉，点击鼻头 Boop；<kbd>Space</kbd> 互动，<kbd>B</kbd> 切换木梳，<kbd>T</kbd> 投喂零食，<kbd>1–8</kbd> 切换伙伴。<br>
+      手机：用手指在小狗身上轻轻滑动或点按。<br>
+      声音默认关闭，可在右上角开启并自由切换四款纯合成治愈声景。<br>
+      狗狗形象为 AI 生成的写实透明素材，所有交互均在本地纯前端运行。
+    </p>
+  </dialog>
+
   <script src="assets/dogs.js?v=2"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
